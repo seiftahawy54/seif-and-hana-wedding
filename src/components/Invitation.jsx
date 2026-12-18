@@ -184,8 +184,9 @@ export default function Invitation() {
           <DiamondDivider />
           <Reveal className="verse-box">
             <p className="verse-text">
-              ﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا
-              وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾
+              <span className="verse-glue">﴿&nbsp;وَمِنْ</span> آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ
+              أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً{' '}
+              <span className="verse-glue">وَرَحْمَةً&nbsp;﴾</span>
             </p>
             <p className="verse-ref">سورة الروم · الآية ٢١</p>
           </Reveal>
@@ -302,7 +303,7 @@ export default function Invitation() {
             <p className="end-tx">
               نسعد بأن تجمعنا بكم هذه اللحظة الجميلة، ونرجو أن يبقى هذا اليوم ذكرى دافئة في قلوبنا جميعًا.
             </p>
-            <p className="end-dua">بارك الله لكما، وبارك عليكما، وجمع بينكما في خير</p>
+            <p className="end-dua">بارك الله لهما، وبارك عليهما، وجمع بينهما في خير</p>
 
             <p className="end-wait">ننتظركم بكل حب</p>
             <p className="end-sig">
