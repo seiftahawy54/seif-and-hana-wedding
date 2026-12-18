@@ -13,7 +13,7 @@ export const invitation = {
   hijriText: '٤ شوال ١٤٤٨ هـ',
   timeText: 'الساعة السابعة مساءً',
   venue: 'قاعة ديفا',
-  city: '٦ أكتوبر، الجيزة',
+  city: 'على طريق الواحات، ٦ أكتوبر، الجيزة',
   address: '',
   mapUrl: 'https://maps.app.goo.gl/spc9f7VTXqZ8R1eH8',
   mapEmbedUrl: 'https://maps.google.com/maps?q=29.9457599,30.9481214&hl=ar&z=15&output=embed',

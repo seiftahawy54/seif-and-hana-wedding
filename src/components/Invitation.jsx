@@ -22,7 +22,7 @@ const googleCalUrl =
   `&text=${encodeURIComponent(title)}` +
   `&dates=${inv.calendar.start}/${inv.calendar.end}` +
   `&ctz=${inv.calendar.timeZone}` +
-  `&location=${encodeURIComponent(`${inv.venue} - ${inv.city} ${inv.mapUrl}`)}` +
+  `&location=${encodeURIComponent(`${inv.venue}، ${inv.city} ${inv.mapUrl}`)}` +
   `&details=${encodeURIComponent('بارك الله لهما وبارك عليهما وجمع بينهما في خير')}`
 
 function downloadIcs() {
@@ -35,7 +35,7 @@ function downloadIcs() {
     `DTSTART;TZID=${inv.calendar.timeZone}:${inv.calendar.start}`,
     `DTEND;TZID=${inv.calendar.timeZone}:${inv.calendar.end}`,
     `SUMMARY:${title}`,
-    `LOCATION:${inv.venue} - ${inv.city}`,
+    `LOCATION:${inv.venue}، ${inv.city}`,
     `URL:${inv.mapUrl}`,
     'END:VEVENT',
     'END:VCALENDAR',
@@ -184,7 +184,7 @@ export default function Invitation() {
               rel="noreferrer"
             >
               <MapPinFilledIcon />
-              <span>{inv.venue} · {inv.city}</span>
+              <span>{inv.venue}، {inv.city}</span>
             </a>
           </div>
         </section>
