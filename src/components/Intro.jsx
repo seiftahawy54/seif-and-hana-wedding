@@ -1,6 +1,5 @@
 import { useState } from 'react'
-import { invitation as inv } from '../config'
-import { GeoStar, MinimalArch } from './Ornaments'
+import { EmbossedFlapArt } from './Ornaments'
 
 export default function Intro({ onOpen }) {
   const [opening, setOpening] = useState(false)
@@ -12,38 +11,43 @@ export default function Intro({ onOpen }) {
   }
 
   return (
-    <div className={`curtain-intro ${opening ? 'is-opening' : ''}`} onClick={() => open(true)}>
-      {/* Split matte obsidian curtains that glide apart on tap */}
-      <div className="curtain-pane pane-left" aria-hidden="true" />
-      <div className="curtain-pane pane-right" aria-hidden="true" />
-      <div className="curtain-seam" aria-hidden="true" />
+    <div className={`env-intro ${opening ? 'is-opening' : ''}`} onClick={() => open(true)}>
+      <div className="env-backdrop" aria-hidden="true" />
 
-      <div className="curtain-center">
-        <div className="curtain-arch-box">
-          <MinimalArch className="curtain-arch-svg" />
+      <div className="env-shell">
+        {/* Warm golden light beam glowing out as the envelope opens */}
+        <div className="env-light" aria-hidden="true" />
 
-          <p className="curtain-basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        {/* Left & Right embossed side flaps */}
+        <div className="env-flap-side side-left" aria-hidden="true">
+          <span className="side-vine-emboss" />
+        </div>
+        <div className="env-flap-side side-right" aria-hidden="true">
+          <span className="side-vine-emboss" />
+        </div>
 
-          <div className="curtain-mark">
-            <GeoStar size={32} />
-            <p className="curtain-monogram" dir="ltr">
-              {inv.groomEn} <span>/</span> {inv.brideEn}
-            </p>
-            <h1 className="curtain-names">
-              {inv.groom} <span>&</span> {inv.bride}
-            </h1>
-            <p className="curtain-date" dir="ltr">
-              {inv.dateShort}
-            </p>
-          </div>
+        {/* Bottom embossed V-flap */}
+        <div className="env-flap-bot" aria-hidden="true">
+          <EmbossedFlapArt className="emboss-bot" />
+        </div>
 
-          <button className="curtain-btn" aria-label="افتح الدعوة">
-            <span>افتح الدعوة</span>
-            <span className="curtain-btn-dot" aria-hidden="true" />
+        {/* Top embossed V-flap carrying the creamy Basmala wax seal */}
+        <div className="env-flap-top">
+          <EmbossedFlapArt className="emboss-top" />
+          <button className="basmala-seal" aria-label="اضغط على الختم لفتح الدعوة">
+            <span className="seal-edge" aria-hidden="true" />
+            <span className="seal-callig">
+              <span>بِسْمِ اللَّهِ</span>
+              <span>الرَّحْمَٰنِ الرَّحِيمِ</span>
+            </span>
           </button>
         </div>
 
-        <p className="curtain-sound">اضغط للدخول · يُفضّل تشغيل الصوت</p>
+        {/* Bottom prompt pill */}
+        <div className="env-prompt-wrap">
+          <span className="env-prompt">اضغط على الختم لفتح الدعوة</span>
+          <span className="env-sparkle" aria-hidden="true">✦</span>
+        </div>
       </div>
     </div>
   )

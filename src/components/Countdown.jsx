@@ -13,7 +13,7 @@ function diff(target) {
 
 function Digits({ value }) {
   return (
-    <span className="stat-num" dir="ltr">
+    <span className="cd-num" dir="ltr">
       {String(value)
         .padStart(2, '0')
         .split('')
@@ -34,7 +34,7 @@ export default function Countdown({ date }) {
     return () => clearInterval(id)
   }, [date])
 
-  if (t.done) return <p className="countdown-done">بارك الله لهما وجمع بينهما في خير</p>
+  if (t.done) return <p className="countdown-done">اليوم يوم فرحتنا · بارك الله لهما وجمع بينهما في خير</p>
 
   const units = [
     ['يوم', 'DAYS', t.days],
@@ -44,12 +44,12 @@ export default function Countdown({ date }) {
   ]
 
   return (
-    <div className="bento-countdown" dir="ltr">
+    <div className="cd-grid" dir="ltr">
       {units.map(([ar, en, value]) => (
-        <div className="stat-card" key={ar}>
-          <span className="stat-en" dir="ltr">{en}</span>
+        <div className="cd-box" key={ar}>
+          <span className="cd-en">{en}</span>
           <Digits value={value} />
-          <span className="stat-ar">{ar}</span>
+          <span className="cd-ar">{ar}</span>
         </div>
       ))}
     </div>

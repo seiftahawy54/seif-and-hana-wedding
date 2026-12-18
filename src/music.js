@@ -1,5 +1,5 @@
 // Background music controller.
-// If you drop a track at public/music.m4a it will be used.
+// If you drop a track at public/music.mp3 it will be used.
 // Otherwise a gentle Hijaz-maqam melody (ney + drone + daf) is synthesized live with the Web Audio API.
 
 const BPM = 70
@@ -262,7 +262,7 @@ class FileMusic {
   }
 }
 
-const SRC = `${import.meta.env.BASE_URL}music.m4a`
+const SRC = `${import.meta.env.BASE_URL}music.mp3`
 
 // Call on page load: checks whether a custom track exists in public/.
 export async function detectMusicFile() {

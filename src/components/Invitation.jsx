@@ -5,8 +5,15 @@ import Countdown from './Countdown'
 import Program from './Program'
 import Reveal from './Reveal'
 import Sparkles from './Sparkles'
-import { CrescentMark, GeoStar, MinimalArch } from './Ornaments'
-import { ArrowIcon, MapPinIcon, Rings, WeddingHall } from './LineArt'
+import {
+  BotanicalCorner,
+  DiamondDivider,
+  HeroLanternArch,
+  MiniDot,
+  MiniHeart,
+  MiniSun,
+} from './Ornaments'
+import { CalendarPlusIcon, MapPinFilledIcon, Rings } from './LineArt'
 
 const title = `زفاف ${inv.groom} و${inv.bride}`
 
@@ -15,7 +22,7 @@ const googleCalUrl =
   `&text=${encodeURIComponent(title)}` +
   `&dates=${inv.calendar.start}/${inv.calendar.end}` +
   `&ctz=${inv.calendar.timeZone}` +
-  `&location=${encodeURIComponent(`${inv.venue} ${inv.mapUrl}`)}` +
+  `&location=${encodeURIComponent(`${inv.venue} - ${inv.city} ${inv.mapUrl}`)}` +
   `&details=${encodeURIComponent('بارك الله لهما وبارك عليهما وجمع بينهما في خير')}`
 
 function downloadIcs() {
@@ -28,7 +35,7 @@ function downloadIcs() {
     `DTSTART;TZID=${inv.calendar.timeZone}:${inv.calendar.start}`,
     `DTEND;TZID=${inv.calendar.timeZone}:${inv.calendar.end}`,
     `SUMMARY:${title}`,
-    `LOCATION:${inv.venue}`,
+    `LOCATION:${inv.venue} - ${inv.city}`,
     `URL:${inv.mapUrl}`,
     'END:VEVENT',
     'END:VCALENDAR',
@@ -50,20 +57,8 @@ function useFlash() {
   return [msg, flash]
 }
 
-function SectionHeading({ en, ar, dark = false }) {
-  return (
-    <Reveal className={`mod-head ${dark ? 'is-dark' : ''}`}>
-      <div className="mod-head-tag" dir="ltr">
-        <GeoStar size={14} />
-        <span>{en}</span>
-      </div>
-      <h2 className="mod-head-title">{ar}</h2>
-    </Reveal>
-  )
-}
-
 const AUTO_SCROLL_DELAY = 4200
-const AUTO_SCROLL_SPEED = 75
+const AUTO_SCROLL_SPEED = 72
 const AUTO_SCROLL_RESUME = 60000
 
 function useAutoScroll() {
@@ -110,7 +105,6 @@ function useAutoScroll() {
 
 export default function Invitation() {
   const [toast, flash] = useFlash()
-  const { dateEn } = inv
   useAutoScroll()
 
   const copyLocation = async () => {
@@ -137,214 +131,201 @@ export default function Invitation() {
   }
 
   return (
-    <main className="invitation">
-      {/* ========== 1. Modern Architectural Limestone Hero ========== */}
-      <section className="mod-hero">
-        <div className="mod-hero-shell">
-          {/* Editorial Top Bar */}
-          <header className="hero-topbar fade-up" style={{ animationDelay: '0.15s' }}>
-            <span className="topbar-basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>
-            <span className="topbar-meta" dir="ltr">
-              {inv.hijriEn} · {inv.dateShort}
-            </span>
-          </header>
+    <div className="page-stage">
+      <main className="page-sheet">
+        {/* ========== 1. Warm Ivory Lantern-Arch Hero ========== */}
+        <section className="hero">
+          <HeroLanternArch />
 
-          {/* Center Sculptural Arch & Typography */}
-          <div className="hero-centerpiece">
-            <div className="hero-arch-backdrop" aria-hidden="true">
-              <MinimalArch className="hero-arch-svg" />
-            </div>
+          <div className="hero-inner">
+            <p className="hero-basmala fade-up" style={{ animationDelay: '0.2s' }}>
+              بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+            </p>
+            <p className="hero-kicker fade-up" style={{ animationDelay: '0.4s' }}>
+              حفل زفاف
+            </p>
 
-            <div className="hero-eyebrow fade-up" style={{ animationDelay: '0.35s' }}>
-              <CrescentMark className="hero-crescent" />
-              <span>دعوة لحضور حفل زفاف</span>
-            </div>
-
-            <Sparkles className="hero-title-group" auto>
-              <h1 className="hero-names-ar fade-up" style={{ animationDelay: '0.55s' }}>
+            <Sparkles className="hero-names-wrap" auto>
+              <h1 className="hero-names-ar fade-up" style={{ animationDelay: '0.6s' }}>
                 <span>{inv.groom}</span>
-                <GeoStar className="hero-name-star" size={26} />
+                <span className="hero-waw">و</span>
                 <span>{inv.bride}</span>
               </h1>
-              <p className="hero-names-en fade-up" style={{ animationDelay: '0.8s' }} dir="ltr">
+              <p className="hero-names-en fade-up" style={{ animationDelay: '0.85s' }} dir="ltr">
                 {inv.groomEn} <i>&amp;</i> {inv.brideEn}
               </p>
             </Sparkles>
 
-            <div className="hero-rings-wrap fade-up" style={{ animationDelay: '0.95s' }}>
-              <Rings className="hero-rings-art draw-now" />
-            </div>
-          </div>
+            <Rings className="hero-rings draw-now" />
 
-          {/* Modern 3-Cell Bento Info Strip */}
-          <div className="hero-bento fade-up" style={{ animationDelay: '1.15s' }}>
-            <div className="hb-cell">
-              <span className="hb-label">التاريخ</span>
-              <strong className="hb-value">{inv.dateText}</strong>
-              <span className="hb-sub">{inv.hijriText}</span>
+            <div className="hero-dates fade-up" style={{ animationDelay: '1.1s' }}>
+              <p className="hero-date">{inv.dateText}</p>
+              <p className="hero-date-hijri">الموافق {inv.hijriText}</p>
+              <p className="hero-hijri">
+                {inv.timeText} · <span dir="ltr">{inv.dateShort}</span>
+              </p>
             </div>
-            <div className="hb-cell">
-              <span className="hb-label">الوقت</span>
-              <strong className="hb-value">{inv.timeText}</strong>
-              <span className="hb-sub" dir="ltr">{dateEn.time} · Cairo</span>
-            </div>
-            <a className="hb-cell hb-link" href={inv.mapUrl} target="_blank" rel="noreferrer">
-              <span className="hb-label">المكان</span>
-              <strong className="hb-value">{inv.venue}</strong>
-              <span className="hb-sub">عرض الموقع على الخرائط ↗</span>
+
+            <a
+              className="hero-venue-chip fade-up"
+              style={{ animationDelay: '1.4s' }}
+              href={inv.mapUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <MapPinFilledIcon />
+              <span>{inv.venue} · {inv.city}</span>
             </a>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ========== 2. Matte Obsidian Minimalist Quranic Verse ========== */}
-      <section className="mod-band band-dark verse-section" id="verse">
-        <div className="mod-container narrow">
-          <Reveal className="verse-card-min">
-            <span className="hairline-accent" aria-hidden="true" />
-            <p className="verse-quote">
+        {/* ========== 2. Quranic Verse ========== */}
+        <section className="sec verse-sec" id="verse">
+          <DiamondDivider />
+          <Reveal className="verse-box">
+            <p className="verse-text">
               ﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا
               وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾
             </p>
-            <span className="verse-badge">سورة الروم · الآية ٢١</span>
+            <p className="verse-ref">سورة الروم · الآية ٢١</p>
           </Reveal>
-        </div>
-      </section>
+        </section>
 
-      {/* ========== 3. Save the Date — 2-Column Modern Bento Dashboard ========== */}
-      <section className="mod-band band-stone">
-        <div className="mod-container">
-          <SectionHeading en="SAVE THE DATE" ar="احفظوا الموعد" />
-
-          <div className="std-bento">
-            {/* Dark Obsidian Calendar Card */}
-            <Reveal className="bento-panel panel-dark" delay={80}>
-              <Calendar />
-            </Reveal>
-
-            {/* Stacked Limestone Detail Panels */}
-            <div className="std-stack">
-              <Reveal className="bento-panel panel-date-hero" delay={140}>
-                <div className="date-big-num" dir="ltr">{dateEn.day}</div>
-                <div className="date-big-meta">
-                  <span className="panel-kicker" dir="ltr">
-                    {dateEn.weekday} · {dateEn.month} {dateEn.year}
-                  </span>
-                  <p className="panel-main">{inv.dateText}</p>
-                  <p className="panel-sub">{inv.hijriText}</p>
-                </div>
-              </Reveal>
-
-              <Reveal className="bento-panel panel-split-meta" delay={200}>
-                <div>
-                  <span className="panel-kicker">موعد الحفل</span>
-                  <p className="panel-main">{inv.timeText}</p>
-                </div>
-                <div>
-                  <span className="panel-kicker">القاعة</span>
-                  <p className="panel-main">{inv.venue}</p>
-                  {inv.address && <p className="panel-sub">{inv.address}</p>}
-                </div>
-              </Reveal>
-
-              <Reveal className="bento-actions" delay={260}>
-                <a className="mod-btn btn-dark" href={googleCalUrl} target="_blank" rel="noreferrer">
-                  <span>أضف إلى تقويم جوجل</span>
-                  <ArrowIcon />
-                </a>
-                <button className="mod-btn btn-light" onClick={downloadIcs}>
-                  <span>حفظ في تقويم الهاتف</span>
-                  <ArrowIcon />
-                </button>
-              </Reveal>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ========== 4. Modern Bento Countdown ========== */}
-      <section className="mod-band band-dark countdown-section">
-        <div className="mod-container">
-          <div className="live-pill-wrap">
-            <span className="live-pill">
-              <i className="live-dot" aria-hidden="true" />
-              العد التنازلي ليوم الزفاف
-            </span>
-          </div>
-          <SectionHeading en="COUNTDOWN" ar="على الموعد بإذن الله" dark />
-          <Reveal delay={120}>
-            <Countdown date={inv.date} />
+        {/* ========== 3. Save the Date Calendar (Mithaq Lantern-Arch Style) ========== */}
+        <section className="sec sd" id="savedate">
+          <DiamondDivider />
+          <Reveal className="sec-top">
+            <p className="eb" dir="ltr">SAVE THE DATE</p>
+            <h2 className="ttl">احفظوا التاريخ</h2>
+            <MiniHeart />
           </Reveal>
-        </div>
-      </section>
 
-      {/* ========== 5. Order of the Evening — Modern Timeline ========== */}
-      <section className="mod-band band-stone">
-        <div className="mod-container">
-          <SectionHeading en="ITINERARY" ar="فقرات الليلة" />
-          <Program />
-        </div>
-      </section>
-
-      {/* ========== 6. Venue — Diva Wedding Hall Modern Split Showcase ========== */}
-      <section className="mod-band band-light">
-        <div className="mod-container">
-          <SectionHeading en="LOCATION" ar="موقع الحفل" />
-
-          <Reveal className="venue-bento" delay={100}>
-            <div className="vb-art">
-              <span className="vb-chip">
-                <MapPinIcon />
-                {inv.venue}
-              </span>
-              <div className="vb-arch">
-                <WeddingHall className="vb-hall" />
-              </div>
-              <span className="vb-date" dir="ltr">{inv.dateShort}</span>
+          <Reveal className="dual-dates" delay={80}>
+            <div className="dd-col">
+              <span className="dd-label">التاريخ الميلادي</span>
+              <strong className="dd-val">{inv.dateText}</strong>
+              <span className="dd-sub" dir="ltr">{inv.dateShort}</span>
             </div>
-
-            <div className="vb-details">
-              <span className="panel-kicker">بانتظار تشريفكم</span>
-              <h3 className="vb-title">{inv.venue}</h3>
-              {inv.address && <p className="vb-meta">{inv.address}</p>}
-              <p className="vb-meta">
-                {inv.dateText} · {inv.timeText}
-              </p>
-              <div className="vb-actions">
-                <a className="mod-btn btn-dark" href={inv.mapUrl} target="_blank" rel="noreferrer">
-                  <span>افتح في خرائط جوجل</span>
-                  <ArrowIcon />
-                </a>
-                <button className="mod-btn btn-light" onClick={copyLocation}>
-                  <span>نسخ رابط الموقع</span>
-                </button>
-              </div>
+            <i className="dd-sep" aria-hidden="true" />
+            <div className="dd-col">
+              <span className="dd-label">التاريخ الهجري</span>
+              <strong className="dd-val">{inv.hijriText}</strong>
+              <span className="dd-sub">{inv.timeText}</span>
             </div>
           </Reveal>
-        </div>
-      </section>
 
-      {/* ========== 7. Minimalist Obsidian Footer ========== */}
-      <footer className="mod-footer">
-        <div className="mod-container narrow">
-          <Reveal className="footer-stack">
-            <GeoStar size={34} className="footer-star" />
-            <p className="footer-dua-mod">بارك الله لكما، وبارك عليكما، وجمع بينكما في خير</p>
-            <p className="footer-brand" dir="ltr">
-              {inv.groomEn} &amp; {inv.brideEn} — {inv.dateShort}
-            </p>
-            <p className="footer-note">بحضوركم تكتمل فرحتنا</p>
-            <button className="mod-btn btn-gold" onClick={share}>
-              <span>شارك الدعوة</span>
-              <ArrowIcon />
+          <Reveal className="calw" delay={140}>
+            <BotanicalCorner className="cf-tl" />
+            <BotanicalCorner className="cf-br" />
+            <Calendar />
+          </Reveal>
+
+          <Reveal className="cal-links" delay={200}>
+            <a className="cal-add" href={googleCalUrl} target="_blank" rel="noreferrer">
+              <CalendarPlusIcon />
+              <span>أضف إلى التقويم</span>
+            </a>
+            <button className="cal-add cal-add-sub" onClick={downloadIcs}>
+              <span>حفظ في تقويم الهاتف (.ics)</span>
             </button>
           </Reveal>
-        </div>
-      </footer>
+        </section>
+
+        {/* ========== 4. Wedding Timeline (Mithaq Airy Alternating Style) ========== */}
+        <section className="sec tl" id="timeline">
+          <DiamondDivider />
+          <Reveal className="sec-top">
+            <h2 className="ttl">الجدول الزمني للزفاف</h2>
+            <MiniSun />
+          </Reveal>
+          <Program />
+        </section>
+
+        {/* ========== 5. Countdown ========== */}
+        <section className="sec cd" id="countdown">
+          <DiamondDivider />
+          <Reveal className="sec-top">
+            <h2 className="ttl">العد التنازلي</h2>
+            <p className="cd-sub">حتى نلتقي في يومنا المميز</p>
+          </Reveal>
+          <Reveal delay={140}>
+            <Countdown date={inv.date} />
+          </Reveal>
+        </section>
+
+        {/* ========== 6. Venue & Live Embedded Google Maps ========== */}
+        <section className="sec vn" id="venue">
+          <DiamondDivider />
+          <Reveal className="sec-top">
+            <h2 className="ttl2">مكان الاحتفال</h2>
+            <p className="vname">{inv.venue}</p>
+            <p className="vsub">{inv.city}</p>
+            <p className="vsub-date">
+              {inv.dateText} · {inv.hijriText} · {inv.timeText}
+            </p>
+          </Reveal>
+
+          {/* Live Interactive Embedded Google Map */}
+          <Reveal className="mapbox" delay={120}>
+            <iframe
+              title={inv.venue}
+              src={inv.mapEmbedUrl}
+              loading="lazy"
+              allowFullScreen
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </Reveal>
+
+          <Reveal className="map-actions" delay={220}>
+            <a className="mapgo" href={inv.mapUrl} target="_blank" rel="noreferrer">
+              <MapPinFilledIcon />
+              <span>الوصول للقاعة</span>
+            </a>
+            <button className="copy-link" onClick={copyLocation}>
+              نسخ رابط الموقع
+            </button>
+          </Reveal>
+        </section>
+
+        {/* ========== 7. Closing Message Card (Mithaq Lantern-Arch Style) ========== */}
+        <footer className="end" id="end">
+          <Reveal className="card2">
+            <BotanicalCorner className="cf-tl" />
+            <BotanicalCorner className="cf-br" />
+
+            <h2 className="ttl">شكرًا لمشاركتكم فرحتنا</h2>
+            <MiniHeart />
+
+            <p className="end-tx">
+              وجودكم معنا ودعواتكم الطيبة هما أجمل هدية لنا، ومشاركتكم يومنا تجعل فرحتنا أجمل وأكمل.
+            </p>
+            <p className="end-tx">
+              نسعد بأن تجمعنا بكم هذه اللحظة الجميلة، ونرجو أن يبقى هذا اليوم ذكرى دافئة في قلوبنا جميعًا.
+            </p>
+            <p className="end-dua">بارك الله لكما، وبارك عليكما، وجمع بينكما في خير</p>
+
+            <p className="end-wait">ننتظركم بكل حب</p>
+            <p className="end-sig">
+              <span>{inv.groom}</span>
+              <span className="and" aria-hidden="true">و</span>
+              <span>{inv.bride}</span>
+            </p>
+            <p className="end-sig-en" dir="ltr">
+              {inv.groomEn} &amp; {inv.brideEn}
+            </p>
+
+            <MiniDot />
+
+            <button className="share-btn" onClick={share}>
+              مشاركة الدعوة
+            </button>
+          </Reveal>
+        </footer>
+      </main>
 
       <div className={`toast ${toast ? 'show' : ''}`} role="status">
         {toast}
       </div>
-    </main>
+    </div>
   )
 }

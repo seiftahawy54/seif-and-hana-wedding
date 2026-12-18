@@ -67,12 +67,12 @@ export default function App() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Crisp cinematic split-curtain reveal
+  // Vertical embossed Basmala envelope parts with warm golden light
   const handleOpen = (byUser) => {
     if (byUser && !userPaused.current) startMusic()
     setStage('opening')
-    setTimeout(() => setStage('reveal'), 180)
-    setTimeout(() => setStage('open'), 1350)
+    setTimeout(() => setStage('reveal'), 650)
+    setTimeout(() => setStage('open'), 1750)
   }
 
   const toggleMusic = () => {
