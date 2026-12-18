@@ -135,6 +135,16 @@ export default function Invitation() {
       <main className="page-sheet">
         {/* ========== 1. Warm Ivory Lantern-Arch Hero ========== */}
         <section className="hero">
+          <BotanicalCorner className="hero-sprig hs-tl" />
+          <BotanicalCorner className="hero-sprig hs-br" />
+          <div className="petals" aria-hidden="true">
+            <span className="petal p1" />
+            <span className="petal p2" />
+            <span className="petal p3" />
+            <span className="petal p4" />
+            <span className="petal p5" />
+            <span className="petal p6" />
+          </div>
           <HeroLanternArch />
 
           <div className="hero-inner">
@@ -267,14 +277,18 @@ export default function Invitation() {
           </Reveal>
 
           {/* Live Interactive Embedded Google Map */}
-          <Reveal className="mapbox" delay={120}>
-            <iframe
-              title={inv.venue}
-              src={inv.mapEmbedUrl}
-              loading="lazy"
-              allowFullScreen
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+          <Reveal className="mapw" delay={120}>
+            <BotanicalCorner className="cf-tl" />
+            <BotanicalCorner className="cf-br" />
+            <div className="mapbox">
+              <iframe
+                title={inv.venue}
+                src={inv.mapEmbedUrl}
+                loading="lazy"
+                allowFullScreen
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
           </Reveal>
 
           <Reveal className="map-actions" delay={220}>

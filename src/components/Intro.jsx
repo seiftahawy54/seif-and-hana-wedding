@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { EmbossedFlapArt } from './Ornaments'
+import { BotanicalCorner, EmbossedFlapArt, SealFloralWreath } from './Ornaments'
 
 export default function Intro({ onOpen }) {
   const [opening, setOpening] = useState(false)
@@ -15,6 +15,10 @@ export default function Intro({ onOpen }) {
       <div className="env-backdrop" aria-hidden="true" />
 
       <div className="env-shell">
+        {/* Two light diagonal pink-rose corner sprigs on the outside of the envelope */}
+        <BotanicalCorner className="env-sprig es-tl" />
+        <BotanicalCorner className="env-sprig es-br" />
+
         {/* Warm golden light beam glowing out as the envelope opens */}
         <div className="env-light" aria-hidden="true" />
 
@@ -31,9 +35,10 @@ export default function Intro({ onOpen }) {
           <EmbossedFlapArt className="emboss-bot" />
         </div>
 
-        {/* Top embossed V-flap carrying the creamy Basmala wax seal */}
+        {/* Top embossed V-flap carrying the delicate pink floral collar & creamy Basmala wax seal */}
         <div className="env-flap-top">
           <EmbossedFlapArt className="emboss-top" />
+          <SealFloralWreath />
           <button className="basmala-seal" aria-label="اضغط على الختم لفتح الدعوة">
             <span className="seal-edge" aria-hidden="true" />
             <span className="seal-callig">
