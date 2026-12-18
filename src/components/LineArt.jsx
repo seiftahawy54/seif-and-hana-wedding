@@ -1,39 +1,32 @@
-// Single-stroke line illustrations. Paths use pathLength=1 so CSS can "draw" them.
+// Clean minimalist single-stroke architectural icons.
 const P = (props) => <path pathLength="1" {...props} />
 
 export function Rings({ className = '' }) {
   return (
     <svg className={`line-art ${className}`} viewBox="0 0 120 76" aria-hidden="true">
-      <P d="M48 50 m-22 0 a22 22 0 1 0 44 0 a22 22 0 1 0 -44 0" />
-      <P d="M74 50 m-22 0 a22 22 0 1 0 44 0 a22 22 0 1 0 -44 0" />
-      <P d="M68 24 L74 16 L80 24 L74 31 Z" className="accent" />
-      <P d="M74 4 V9 M63 9 L66 12 M85 9 L82 12" className="accent" />
+      <P d="M48 48 m-20 0 a20 20 0 1 0 40 0 a20 20 0 1 0 -40 0" />
+      <P d="M72 48 m-20 0 a20 20 0 1 0 40 0 a20 20 0 1 0 -40 0" />
+      <P d="M67 23 L72 16 L77 23 L72 29 Z" className="accent" />
     </svg>
   )
 }
 
-export function Mosque({ className = '' }) {
+export function WeddingHall({ className = '' }) {
   return (
     <svg className={`line-art ${className}`} viewBox="0 0 200 124" aria-hidden="true">
-      <P d="M6 118 H194" />
-      <P d="M52 118 V74 H148 V118" />
-      <P d="M60 74 Q60 34 100 26 Q140 34 140 74" />
-      <P d="M100 26 V12" />
-      <P d="M95 10 A6 6 0 1 0 103 4 A4.5 4.5 0 1 1 95 10 Z" className="accent" />
-      <P d="M88 118 V96 Q100 82 112 96 V118" />
-      <P d="M66 104 V92 Q72 84 78 92 V104 M122 104 V92 Q128 84 134 92 V104" />
-      <P d="M164 118 V46 H176 V118 M161 66 H179 M164 46 L170 28 L176 46 M170 28 V18" />
-      <P d="M24 118 V46 H36 V118 M21 66 H39 M24 46 L30 28 L36 46 M30 28 V18" />
-    </svg>
-  )
-}
-
-export function Hourglass({ className = '' }) {
-  return (
-    <svg className={`line-art ${className}`} viewBox="0 0 48 60" aria-hidden="true">
-      <P d="M10 4 H38 M10 56 H38" />
-      <P d="M13 4 Q13 22 24 30 Q13 38 13 56 M35 4 Q35 22 24 30 Q35 38 35 56" />
-      <P d="M18 50 Q24 42 30 50 Z M24 30 V44" className="accent sand" />
+      {/* Ground line & front step */}
+      <P d="M14 114 H186 M78 114 V108 H122 V114" />
+      {/* House walls */}
+      <P d="M42 114 V60 H158 V114" />
+      {/* Pitched gable roof with clean eaves */}
+      <P d="M26 62 L100 20 L174 62" />
+      {/* Arched front double door */}
+      <P d="M86 108 V78 Q100 66 114 78 V108 M100 72 V108" />
+      {/* Symmetrical left & right windows */}
+      <P d="M54 74 H72 V96 H54 Z M128 74 H146 V96 H128 Z" />
+      {/* Gold gable circular window & warm porch lights */}
+      <P d="M93 47 A7 7 0 1 0 107 47 A7 7 0 1 0 93 47" className="accent" />
+      <P d="M79 80 V87 M121 80 V87" className="accent" />
     </svg>
   )
 }
@@ -41,21 +34,21 @@ export function Hourglass({ className = '' }) {
 const ICONS = {
   arch: (
     <>
-      <P d="M10 44 V20 Q24 2 38 20 V44 M6 44 H42" />
-      <P d="M24 35 L29 28 L24 21 L19 28 Z" className="accent" />
+      <P d="M10 42 V20 Q24 4 38 20 V42 M6 42 H42" />
+      <P d="M24 34 L28 28 L24 22 L20 28 Z" className="accent" />
     </>
   ),
   rings: (
     <>
-      <P d="M19 30 m-11 0 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0" />
-      <P d="M31 30 m-11 0 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0" />
-      <P d="M28 15 L31 11 L34 15 L31 19 Z" className="accent" />
+      <P d="M19 29 m-10 0 a10 10 0 1 0 20 0 a10 10 0 1 0 -20 0" />
+      <P d="M30 29 m-10 0 a10 10 0 1 0 20 0 a10 10 0 1 0 -20 0" />
+      <P d="M27 15 L30 11 L33 15 L30 19 Z" className="accent" />
     </>
   ),
   moon: (
     <>
-      <P d="M26 8 A17 17 0 1 0 41 33 A13 13 0 1 1 26 8 Z" />
-      <P d="M38 10 l1.5 3.5 3.5 1.5 -3.5 1.5 -1.5 3.5 -1.5 -3.5 -3.5 -1.5 3.5 -1.5z" className="accent" />
+      <P d="M26 9 A16 16 0 1 0 40 32 A12 12 0 1 1 26 9 Z" />
+      <P d="M37 11 l1.3 3 3 1.3 -3 1.3 -1.3 3 -1.3 -3 -3 -1.3 3 -1.3z" className="accent" />
     </>
   ),
 }
@@ -68,15 +61,23 @@ export function ProgramIcon({ name, className = '' }) {
   )
 }
 
-// "Scroll down" guide: a golden geometric drop-line with a diamond star & cascading chevrons.
-export function ScrollGuideArt() {
+export function ArrowIcon({ className = '' }) {
   return (
-    <svg className="scroll-vine" viewBox="0 0 40 72" aria-hidden="true">
-      <path className="sv-stem" pathLength="1" d="M20 4 V50" />
-      <polygon className="sv-star" points="20,18 24,22 20,26 16,22" />
-      <circle className="sv-dot" cx="20" cy="36" r="1.8" />
-      <path className="sv-chev c1" d="M12 52 L20 60 L28 52" />
-      <path className="sv-chev c2" d="M12 60 L20 68 L28 60" />
+    <svg className={`ui-icon ${className}`} viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path d="M12.5 5.5L8 10l4.5 4.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+export function MapPinIcon({ className = '' }) {
+  return (
+    <svg className={`ui-icon ${className}`} viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path
+        d="M10 17.5s5.5-4.7 5.5-9.2a5.5 5.5 0 1 0-11 0c0 4.5 5.5 9.2 5.5 9.2Z"
+        stroke="currentColor"
+        strokeWidth="1.4"
+      />
+      <circle cx="10" cy="8.3" r="2" stroke="currentColor" strokeWidth="1.4" />
     </svg>
   )
 }

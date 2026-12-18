@@ -5,15 +5,8 @@ import Countdown from './Countdown'
 import Program from './Program'
 import Reveal from './Reveal'
 import Sparkles from './Sparkles'
-import {
-  ArabesqueCorner,
-  ArchCrown,
-  HangingLantern,
-  IslamicCrest,
-  StarDivider,
-  Starlight,
-} from './Ornaments'
-import { Hourglass, Mosque, Rings, ScrollGuideArt } from './LineArt'
+import { CrescentMark, GeoStar, MinimalArch } from './Ornaments'
+import { ArrowIcon, MapPinIcon, Rings, WeddingHall } from './LineArt'
 
 const title = `زفاف ${inv.groom} و${inv.bride}`
 
@@ -57,21 +50,21 @@ function useFlash() {
   return [msg, flash]
 }
 
-function SectionHead({ en, ar }) {
+function SectionHeading({ en, ar, dark = false }) {
   return (
-    <Reveal className="section-head">
-      <p className="script-label">{en}</p>
-      <h2 className="section-title">{ar}</h2>
-      <StarDivider />
+    <Reveal className={`mod-head ${dark ? 'is-dark' : ''}`}>
+      <div className="mod-head-tag" dir="ltr">
+        <GeoStar size={14} />
+        <span>{en}</span>
+      </div>
+      <h2 className="mod-head-title">{ar}</h2>
     </Reveal>
   )
 }
 
-// Slowly scroll the page to the end once the opening card has appeared.
-// Pauses whenever the guest interacts, and picks up again after a minute of no interaction.
-const AUTO_SCROLL_DELAY = 4500 // ms, lets the opening card finish animating
-const AUTO_SCROLL_SPEED = 80 // px per second
-const AUTO_SCROLL_RESUME = 60000 // ms of no interaction before scrolling resumes
+const AUTO_SCROLL_DELAY = 4200
+const AUTO_SCROLL_SPEED = 75
+const AUTO_SCROLL_RESUME = 60000
 
 function useAutoScroll() {
   useEffect(() => {
@@ -97,7 +90,7 @@ function useAutoScroll() {
     }
 
     const pause = (e) => {
-      if (e.target.closest?.('.music-toggle')) return // turning music on/off shouldn't stop the scroll
+      if (e.target.closest?.('.music-toggle')) return
       cancelAnimationFrame(frame)
       clearTimeout(timer)
       timer = setTimeout(run, AUTO_SCROLL_RESUME)
@@ -145,161 +138,208 @@ export default function Invitation() {
 
   return (
     <main className="invitation">
-      {/* ---------- Hero card ---------- */}
-      <section className="hero">
-        <Starlight />
-        <div className="card hero-card">
-          <ArchCrown className="hero-arch grow-in" />
-          <ArabesqueCorner className="c-br grow-in" />
-          <ArabesqueCorner className="c-bl grow-in" />
+      {/* ========== 1. Modern Architectural Limestone Hero ========== */}
+      <section className="mod-hero">
+        <div className="mod-hero-shell">
+          {/* Editorial Top Bar */}
+          <header className="hero-topbar fade-up" style={{ animationDelay: '0.15s' }}>
+            <span className="topbar-basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>
+            <span className="topbar-meta" dir="ltr">
+              {inv.hijriEn} · {inv.dateShort}
+            </span>
+          </header>
 
-          <p className="basmala fade-up" style={{ animationDelay: '0.5s' }}>
-            بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
-          </p>
-          <Rings className="hero-rings draw-now" />
-          <p className="lead fade-up" style={{ animationDelay: '1s' }}>
-            بكل الحب والسرور، ندعوكم لمشاركتنا فرحة زفاف
-          </p>
-
-          <Sparkles className="names-wrap" auto>
-            <h1 className="names fade-up" style={{ animationDelay: '1.4s' }}>
-              {inv.groom} <span className="amp">&</span> {inv.bride}
-            </h1>
-            <p className="names-script write" style={{ animationDelay: '2s' }}>
-              {inv.groomEn} & {inv.brideEn}
-            </p>
-          </Sparkles>
-
-          <div className="date-block fade-up" style={{ animationDelay: '2.6s' }} dir="ltr">
-            <p className="db-month">{dateEn.month}</p>
-            <div className="db-row">
-              <span className="db-side">{dateEn.weekday}</span>
-              <span className="db-day">{dateEn.day}</span>
-              <span className="db-side">at {dateEn.time}</span>
+          {/* Center Sculptural Arch & Typography */}
+          <div className="hero-centerpiece">
+            <div className="hero-arch-backdrop" aria-hidden="true">
+              <MinimalArch className="hero-arch-svg" />
             </div>
-            <p className="db-year">{dateEn.year}</p>
+
+            <div className="hero-eyebrow fade-up" style={{ animationDelay: '0.35s' }}>
+              <CrescentMark className="hero-crescent" />
+              <span>دعوة لحضور حفل زفاف</span>
+            </div>
+
+            <Sparkles className="hero-title-group" auto>
+              <h1 className="hero-names-ar fade-up" style={{ animationDelay: '0.55s' }}>
+                <span>{inv.groom}</span>
+                <GeoStar className="hero-name-star" size={26} />
+                <span>{inv.bride}</span>
+              </h1>
+              <p className="hero-names-en fade-up" style={{ animationDelay: '0.8s' }} dir="ltr">
+                {inv.groomEn} <i>&amp;</i> {inv.brideEn}
+              </p>
+            </Sparkles>
+
+            <div className="hero-rings-wrap fade-up" style={{ animationDelay: '0.95s' }}>
+              <Rings className="hero-rings-art draw-now" />
+            </div>
           </div>
 
-          <p className="hero-hijri fade-up" style={{ animationDelay: '2.85s' }}>
-            {inv.hijriText}
-          </p>
-          <p className="hero-venue fade-up" style={{ animationDelay: '3.05s' }}>
-            {inv.venue}
-          </p>
-        </div>
-
-        <div className="scroll-guide-wrap">
-          <a href="#verse" className="scroll-guide fade-up" style={{ animationDelay: '3.6s' }}>
-            <span className="sg-script">scroll down</span>
-            <span className="sg-text">مرّر للأسفل لمعرفة التفاصيل</span>
-            <ScrollGuideArt />
-          </a>
-        </div>
-      </section>
-
-      {/* ---------- Verse (Deep Emerald Luxury Band) ---------- */}
-      <section className="section emerald-section has-lanterns" id="verse">
-        <HangingLantern side="right" />
-        <HangingLantern side="left" />
-        <Reveal className="verse-block">
-          <StarDivider />
-          <p className="verse">
-            ﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ
-            بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾
-          </p>
-          <p className="caption">سورة الروم · ٢١</p>
-        </Reveal>
-      </section>
-
-      {/* ---------- Save the date ---------- */}
-      <section className="section parchment">
-        <SectionHead en="Save the Date" ar="احفظوا الموعد" />
-        <div className="std">
-          <Reveal className="card small-card" delay={100}>
-            <ArabesqueCorner className="c-tr mini" />
-            <ArabesqueCorner className="c-bl mini" />
-            <Calendar />
-          </Reveal>
-          <div className="details">
-            <Reveal className="detail" delay={150}>
-              <p className="caption">اليوم</p>
-              <p className="detail-main">{inv.dateText}</p>
-              <p className="detail-sub">{inv.hijriText}</p>
-            </Reveal>
-            <Reveal className="detail" delay={250}>
-              <p className="caption">الوقت</p>
-              <p className="detail-main">{inv.timeText}</p>
-            </Reveal>
-            <Reveal className="detail" delay={350}>
-              <p className="caption">المكان</p>
-              <p className="detail-main">{inv.venue}</p>
-              {inv.address && <p className="detail-sub">{inv.address}</p>}
-            </Reveal>
-          </div>
-        </div>
-        <Reveal className="actions" delay={300}>
-          <a className="btn btn-solid" href={googleCalUrl} target="_blank" rel="noreferrer">
-            أضف إلى تقويم جوجل
-          </a>
-          <button className="btn btn-ghost" onClick={downloadIcs}>
-            أضف إلى تقويم الهاتف
-          </button>
-        </Reveal>
-      </section>
-
-      {/* ---------- Countdown ---------- */}
-      <section className="section">
-        <SectionHead en="Counting the Days" ar="على الموعد بإذن الله" />
-        <Reveal className="illus">
-          <Hourglass className="hourglass" />
-        </Reveal>
-        <Reveal delay={150}>
-          <Countdown date={inv.date} />
-        </Reveal>
-      </section>
-
-      {/* ---------- Program (Deep Emerald Luxury Band) ---------- */}
-      <section className="section emerald-section has-lanterns">
-        <HangingLantern side="left" className="low" />
-        <HangingLantern side="right" className="low" />
-        <SectionHead en="Order of the Evening" ar="فقرات الليلة" />
-        <Program />
-      </section>
-
-      {/* ---------- Location ---------- */}
-      <section className="section parchment">
-        <SectionHead en="The Venue" ar="كيف تصل إلينا" />
-        <Reveal className="card location-card" delay={150}>
-          <ArchCrown className="small-arch" />
-          <ArabesqueCorner className="c-br mini" />
-          <ArabesqueCorner className="c-bl mini" />
-          <Mosque className="mosque" />
-          <p className="detail-main">{inv.venue}</p>
-          {inv.address && <p className="detail-sub">{inv.address}</p>}
-          <div className="actions">
-            <a className="btn btn-solid" href={inv.mapUrl} target="_blank" rel="noreferrer">
-              افتح في الخرائط
+          {/* Modern 3-Cell Bento Info Strip */}
+          <div className="hero-bento fade-up" style={{ animationDelay: '1.15s' }}>
+            <div className="hb-cell">
+              <span className="hb-label">التاريخ</span>
+              <strong className="hb-value">{inv.dateText}</strong>
+              <span className="hb-sub">{inv.hijriText}</span>
+            </div>
+            <div className="hb-cell">
+              <span className="hb-label">الوقت</span>
+              <strong className="hb-value">{inv.timeText}</strong>
+              <span className="hb-sub" dir="ltr">{dateEn.time} · Cairo</span>
+            </div>
+            <a className="hb-cell hb-link" href={inv.mapUrl} target="_blank" rel="noreferrer">
+              <span className="hb-label">المكان</span>
+              <strong className="hb-value">{inv.venue}</strong>
+              <span className="hb-sub">عرض الموقع على الخرائط ↗</span>
             </a>
-            <button className="btn btn-ghost" onClick={copyLocation}>
-              نسخ الرابط
-            </button>
           </div>
-        </Reveal>
+        </div>
       </section>
 
-      {/* ---------- Footer ---------- */}
-      <footer className="footer">
-        <Reveal className="illus">
-          <IslamicCrest />
-          <p className="dua">بارك الله لكما، وبارك عليكما، وجمع بينكما في خير</p>
-          <p className="footer-script">
-            {inv.groomEn} & {inv.brideEn}
-          </p>
-          <p className="detail-sub">بحضوركم تكتمل فرحتنا</p>
-          <button className="link-btn share" onClick={share}>
-            شارك الدعوة
-          </button>
-        </Reveal>
+      {/* ========== 2. Matte Obsidian Minimalist Quranic Verse ========== */}
+      <section className="mod-band band-dark verse-section" id="verse">
+        <div className="mod-container narrow">
+          <Reveal className="verse-card-min">
+            <span className="hairline-accent" aria-hidden="true" />
+            <p className="verse-quote">
+              ﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا
+              وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾
+            </p>
+            <span className="verse-badge">سورة الروم · الآية ٢١</span>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ========== 3. Save the Date — 2-Column Modern Bento Dashboard ========== */}
+      <section className="mod-band band-stone">
+        <div className="mod-container">
+          <SectionHeading en="SAVE THE DATE" ar="احفظوا الموعد" />
+
+          <div className="std-bento">
+            {/* Dark Obsidian Calendar Card */}
+            <Reveal className="bento-panel panel-dark" delay={80}>
+              <Calendar />
+            </Reveal>
+
+            {/* Stacked Limestone Detail Panels */}
+            <div className="std-stack">
+              <Reveal className="bento-panel panel-date-hero" delay={140}>
+                <div className="date-big-num" dir="ltr">{dateEn.day}</div>
+                <div className="date-big-meta">
+                  <span className="panel-kicker" dir="ltr">
+                    {dateEn.weekday} · {dateEn.month} {dateEn.year}
+                  </span>
+                  <p className="panel-main">{inv.dateText}</p>
+                  <p className="panel-sub">{inv.hijriText}</p>
+                </div>
+              </Reveal>
+
+              <Reveal className="bento-panel panel-split-meta" delay={200}>
+                <div>
+                  <span className="panel-kicker">موعد الحفل</span>
+                  <p className="panel-main">{inv.timeText}</p>
+                </div>
+                <div>
+                  <span className="panel-kicker">القاعة</span>
+                  <p className="panel-main">{inv.venue}</p>
+                  {inv.address && <p className="panel-sub">{inv.address}</p>}
+                </div>
+              </Reveal>
+
+              <Reveal className="bento-actions" delay={260}>
+                <a className="mod-btn btn-dark" href={googleCalUrl} target="_blank" rel="noreferrer">
+                  <span>أضف إلى تقويم جوجل</span>
+                  <ArrowIcon />
+                </a>
+                <button className="mod-btn btn-light" onClick={downloadIcs}>
+                  <span>حفظ في تقويم الهاتف</span>
+                  <ArrowIcon />
+                </button>
+              </Reveal>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ========== 4. Modern Bento Countdown ========== */}
+      <section className="mod-band band-dark countdown-section">
+        <div className="mod-container">
+          <div className="live-pill-wrap">
+            <span className="live-pill">
+              <i className="live-dot" aria-hidden="true" />
+              العد التنازلي ليوم الزفاف
+            </span>
+          </div>
+          <SectionHeading en="COUNTDOWN" ar="على الموعد بإذن الله" dark />
+          <Reveal delay={120}>
+            <Countdown date={inv.date} />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ========== 5. Order of the Evening — Modern Timeline ========== */}
+      <section className="mod-band band-stone">
+        <div className="mod-container">
+          <SectionHeading en="ITINERARY" ar="فقرات الليلة" />
+          <Program />
+        </div>
+      </section>
+
+      {/* ========== 6. Venue — Diva Wedding Hall Modern Split Showcase ========== */}
+      <section className="mod-band band-light">
+        <div className="mod-container">
+          <SectionHeading en="LOCATION" ar="موقع الحفل" />
+
+          <Reveal className="venue-bento" delay={100}>
+            <div className="vb-art">
+              <span className="vb-chip">
+                <MapPinIcon />
+                {inv.venue}
+              </span>
+              <div className="vb-arch">
+                <WeddingHall className="vb-hall" />
+              </div>
+              <span className="vb-date" dir="ltr">{inv.dateShort}</span>
+            </div>
+
+            <div className="vb-details">
+              <span className="panel-kicker">بانتظار تشريفكم</span>
+              <h3 className="vb-title">{inv.venue}</h3>
+              {inv.address && <p className="vb-meta">{inv.address}</p>}
+              <p className="vb-meta">
+                {inv.dateText} · {inv.timeText}
+              </p>
+              <div className="vb-actions">
+                <a className="mod-btn btn-dark" href={inv.mapUrl} target="_blank" rel="noreferrer">
+                  <span>افتح في خرائط جوجل</span>
+                  <ArrowIcon />
+                </a>
+                <button className="mod-btn btn-light" onClick={copyLocation}>
+                  <span>نسخ رابط الموقع</span>
+                </button>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ========== 7. Minimalist Obsidian Footer ========== */}
+      <footer className="mod-footer">
+        <div className="mod-container narrow">
+          <Reveal className="footer-stack">
+            <GeoStar size={34} className="footer-star" />
+            <p className="footer-dua-mod">بارك الله لكما، وبارك عليكما، وجمع بينكما في خير</p>
+            <p className="footer-brand" dir="ltr">
+              {inv.groomEn} &amp; {inv.brideEn} — {inv.dateShort}
+            </p>
+            <p className="footer-note">بحضوركم تكتمل فرحتنا</p>
+            <button className="mod-btn btn-gold" onClick={share}>
+              <span>شارك الدعوة</span>
+              <ArrowIcon />
+            </button>
+          </Reveal>
+        </div>
       </footer>
 
       <div className={`toast ${toast ? 'show' : ''}`} role="status">

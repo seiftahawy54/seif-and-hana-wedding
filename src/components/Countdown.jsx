@@ -11,10 +11,9 @@ function diff(target) {
   }
 }
 
-// Each digit rolls in when it changes
 function Digits({ value }) {
   return (
-    <span className="cd-value">
+    <span className="stat-num" dir="ltr">
       {String(value)
         .padStart(2, '0')
         .split('')
@@ -38,18 +37,19 @@ export default function Countdown({ date }) {
   if (t.done) return <p className="countdown-done">بارك الله لهما وجمع بينهما في خير</p>
 
   const units = [
-    ['يوم', t.days],
-    ['ساعة', t.hours],
-    ['دقيقة', t.minutes],
-    ['ثانية', t.seconds],
+    ['يوم', 'DAYS', t.days],
+    ['ساعة', 'HRS', t.hours],
+    ['دقيقة', 'MIN', t.minutes],
+    ['ثانية', 'SEC', t.seconds],
   ]
 
   return (
-    <div className="countdown">
-      {units.map(([label, value]) => (
-        <div className="cd-unit" key={label}>
+    <div className="bento-countdown" dir="ltr">
+      {units.map(([ar, en, value]) => (
+        <div className="stat-card" key={ar}>
+          <span className="stat-en" dir="ltr">{en}</span>
           <Digits value={value} />
-          <span className="cd-label">{label}</span>
+          <span className="stat-ar">{ar}</span>
         </div>
       ))}
     </div>
