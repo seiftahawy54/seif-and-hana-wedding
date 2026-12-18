@@ -23,7 +23,7 @@ export const invitation = {
   program: [
     // icon: 'arch' | 'rings' | 'moon'
     { time: '٧:٠٠ مساءً', title: 'استقبال الضيوف', note: 'أهلاً وسهلاً بكم', icon: 'arch' },
-    { time: '٧:٣٠ مساءً', title: 'عقد القران', note: 'على سنة الله ورسوله', icon: 'rings' },
-    { time: '٩:٣٠ مساءً', title: 'الدعاء والختام', note: 'بارك الله لهما', icon: 'moon' },
+    { time: '٨:٠٠ مساءً', title: 'عقد القران', note: 'على سنة الله ورسوله', icon: 'rings' },
+    { time: '١٠:٠٠ مساءً', title: 'الدعاء والختام', note: 'بارك الله لهما', icon: 'moon' },
   ],
 }

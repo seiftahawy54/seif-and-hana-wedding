@@ -1122,13 +1122,6 @@ a {
   gap: 4px;
 }
 
-.cd-en {
-  font-family: var(--cinzel);
-  font-size: clamp(0.62rem, 1.3vw, 0.74rem);
-  letter-spacing: 0.16em;
-  color: var(--gold);
-}
-
 .cd-num {
   display: inline-flex;
   overflow: hidden;

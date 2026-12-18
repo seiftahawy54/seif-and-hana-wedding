@@ -37,17 +37,16 @@ export default function Countdown({ date }) {
   if (t.done) return <p className="countdown-done">اليوم يوم فرحتنا · بارك الله لهما وجمع بينهما في خير</p>
 
   const units = [
-    ['يوم', 'DAYS', t.days],
-    ['ساعة', 'HRS', t.hours],
-    ['دقيقة', 'MIN', t.minutes],
-    ['ثانية', 'SEC', t.seconds],
+    ['يوم', t.days],
+    ['ساعة', t.hours],
+    ['دقيقة', t.minutes],
+    ['ثانية', t.seconds],
   ]
 
   return (
     <div className="cd-grid" dir="ltr">
-      {units.map(([ar, en, value]) => (
+      {units.map(([ar, value]) => (
         <div className="cd-box" key={ar}>
-          <span className="cd-en">{en}</span>
           <Digits value={value} />
           <span className="cd-ar">{ar}</span>
         </div>
